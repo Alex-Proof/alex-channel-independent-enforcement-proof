@@ -74,6 +74,6 @@ bash scripts/bwrap_comparison.sh
 
 A green run proves only the tested write-denial property on the listed GitHub-hosted Ubuntu images and the pinned Obsigna revision. It does not prove that every Linux action is sandboxed, that the observer is tamper-proof, or that either project is universally more secure.
 
-## Proposed license
+## License
 
-Apache-2.0. The license file will be added only after the repository name, license, and this README are approved for public release.
+Apache-2.0. See [LICENSE](LICENSE).
