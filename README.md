@@ -37,6 +37,24 @@ On `ubuntu-22.04`, `ubuntu-24.04`, and `ubuntu-latest`, the workflow:
 
 The observer is intentionally small and newly written for this public proof. It is not the private ALEX implementation and contains no customer policy, capability pack, or production integration.
 
+## Dual-package run (Clean + Fail-Closed)
+
+Every CI run on `main` produces two named, independently downloadable evidence packages per OS
+image, and `main` requires all three OS matrix checks (`proof (ubuntu-22.04)`, `proof (ubuntu-24.04)`,
+`proof (ubuntu-latest)`) to pass before a pull request can merge — this is enforced by GitHub branch
+protection, not just a workflow convention:
+
+- **Clean package** — "Prove the real Obsigna MCP proxy does not observe the non-MCP path": the
+  mediated `tools/call` goes through the real, pinned `obsigna-mcp` binary and is blocked and logged
+  as intended. Evidence: `result.json`, `proxy.stderr`.
+- **Fail-Closed package** — "Prove bwrap denies the same non-MCP path at the OS boundary": the
+  identical write, issued outside MCP, is denied by the kernel-enforced read-only mount namespace
+  regardless of channel. Evidence: `bwrap-events.jsonl`, `bwrap.stderr`.
+
+Both packages for a given OS image are attached to that run as the `channel-proof-<os>` artifact. See
+the [Actions tab](https://github.com/Alex-Proof/alex-channel-independent-enforcement-proof/actions/workflows/channel-proof.yml)
+for the latest green run on `main`.
+
 ## Local checks
 
 Parser and redaction tests are portable:
